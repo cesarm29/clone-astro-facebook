@@ -1,0 +1,20 @@
+---
+import Header from '../components/Header.astro';
+import Alert from '../components/Alert.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FB Clone</title>
+  </head>
+  <body class="bg-facebook-bg min-h-screen">
+    <Header />
+    <main class="max-w-4xl mx-auto px-4 py-6">
+      <Alert message="" type="" />
+      <slot />
+    </main>
+  </body>
+</html>

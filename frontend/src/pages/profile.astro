@@ -1,0 +1,67 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <div id="profileContainer" class="bg-white rounded-lg shadow-md overflow-hidden mb-6">
+    <div class="h-48 bg-gradient-to-r from-facebook-blue to-blue-400 relative">
+      <img id="coverPhoto" src="" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="px-6 pb-6">
+      <div class="flex items-end -mt-12 mb-4">
+        <img id="profileAvatar" src="" alt="" class="w-24 h-24 rounded-full border-4 border-white object-cover" />
+        <div class="ml-4 mb-1">
+          <h1 id="profileName" class="text-2xl font-bold text-gray-800"></h1>
+          <p id="profileBio" class="text-sm text-facebook-gray"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="profilePosts" class="space-y-4"></div>
+</Layout>
+
+<script>
+  const API = 'http://localhost:3012';
+
+  function getToken() { return localStorage.getItem('token'); }
+  function authHeaders() {
+    return { 'Content-Type': 'application/json', 'Authorization': `Bearer ${getToken()}` };
+  }
+
+  if (!getToken()) { window.location.href = '/'; }
+
+  const user = JSON.parse(localStorage.getItem('user') || '{}');
+  const userId = user.id || new URLSearchParams(window.location.search).get('id');
+
+  async function loadProfile() {
+    try {
+      const res = await fetch(`${API}/api/users/${userId}`, { headers: authHeaders() });
+      if (!res.ok) { window.location.href = '/'; return; }
+      const profile = await res.json();
+      document.getElementById('profileName').textContent = profile.name;
+      document.getElementById('profileBio').textContent = profile.bio || 'No bio yet';
+      document.getElementById('profileAvatar').src = profile.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.name)}&background=1877f2&color=fff&bold=true&size=96`;
+      document.getElementById('coverPhoto').src = profile.coverPhoto || '';
+    } catch {}
+  }
+
+  async function loadPosts() {
+    try {
+      const res = await fetch(`${API}/api/posts/user/${userId}`, { headers: authHeaders() });
+      if (res.ok) {
+        const posts = await res.json();
+        const container = document.getElementById('profilePosts');
+        container.innerHTML = posts.map(p => `
+          <div class="bg-white rounded-lg shadow-md p-4">
+            <p class="text-gray-800 mb-2">${p.content}</p>
+            ${p.imageUrl ? `<img src="${p.imageUrl}" class="w-full rounded-lg mb-2 max-h-80 object-cover" />` : ''}
+            <p class="text-xs text-facebook-gray">${new Date(p.createdAt).toLocaleString()}</p>
+          </div>
+        `).join('');
+      }
+    } catch {}
+  }
+
+  loadProfile();
+  loadPosts();
+</script>

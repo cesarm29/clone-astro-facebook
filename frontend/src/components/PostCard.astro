@@ -1,0 +1,34 @@
+---
+const { post, author } = Astro.props;
+const avatar = author?.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(author?.name || 'U')}&background=1877f2&color=fff&bold=true`;
+---
+
+<div class="bg-white rounded-lg shadow-md p-4 mb-4" data-post-id={post.id}>
+  <div class="flex items-center gap-3 mb-3">
+    <img src={avatar} alt="" class="w-10 h-10 rounded-full object-cover" />
+    <div>
+      <p class="font-semibold text-sm text-gray-800">{author?.name || 'Unknown'}</p>
+      <p class="text-xs text-facebook-gray">{new Date(post.createdAt).toLocaleString()}</p>
+    </div>
+  </div>
+  <p class="text-gray-800 mb-3">{post.content}</p>
+  {post.imageUrl && (
+    <img src={post.imageUrl} alt="" class="w-full rounded-lg mb-3 max-h-96 object-cover" />
+  )}
+  <div class="flex gap-2 flex-wrap border-t pt-3">
+    <button class="reaction-btn text-xs px-3 py-1.5 rounded-full border text-facebook-gray hover:bg-facebook-light" data-type="LIKE">Like</button>
+    <button class="reaction-btn text-xs px-3 py-1.5 rounded-full border text-facebook-gray hover:bg-facebook-light" data-type="LOVE">Love</button>
+    <button class="reaction-btn text-xs px-3 py-1.5 rounded-full border text-facebook-gray hover:bg-facebook-light" data-type="HAHA">Haha</button>
+    <button class="reaction-btn text-xs px-3 py-1.5 rounded-full border text-facebook-gray hover:bg-facebook-light" data-type="WOW">Wow</button>
+    <button class="reaction-btn text-xs px-3 py-1.5 rounded-full border text-facebook-gray hover:bg-facebook-light" data-type="SAD">Sad</button>
+    <button class="reaction-btn text-xs px-3 py-1.5 rounded-full border text-facebook-gray hover:bg-facebook-light" data-type="ANGRY">Angry</button>
+    <button class="toggle-comments text-xs px-3 py-1.5 rounded-full border text-facebook-gray hover:bg-facebook-light ml-auto">Comments</button>
+  </div>
+  <div class="comments-section hidden mt-3 border-t pt-3">
+    <div class="comments-list mb-3 space-y-2"></div>
+    <form class="comment-form flex gap-2">
+      <input type="text" placeholder="Write a comment..." class="flex-1 bg-facebook-bg rounded-full px-4 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-facebook-blue" />
+      <button class="bg-facebook-blue text-white px-4 py-2 rounded-full text-sm font-semibold hover:bg-facebook-dark">Post</button>
+    </form>
+  </div>
+</div>

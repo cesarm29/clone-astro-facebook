@@ -1,0 +1,25 @@
+---
+const { message = '', type = 'error' } = Astro.props;
+---
+
+<div id="alertContainer" class="fixed top-20 right-4 z-50 hidden">
+  <div id="alertMessage" class="px-6 py-3 rounded-lg text-white font-medium shadow-lg text-sm"></div>
+</div>
+
+<script>
+  const container = document.getElementById('alertContainer');
+  const msgEl = document.getElementById('alertMessage');
+
+  window.showAlert = (msg, type = 'error') => {
+    msgEl.textContent = msg;
+    container.classList.remove('hidden');
+    if (type === 'success') {
+      msgEl.className = 'px-6 py-3 rounded-lg text-white font-medium shadow-lg text-sm bg-green-500';
+    } else {
+      msgEl.className = 'px-6 py-3 rounded-lg text-white font-medium shadow-lg text-sm bg-red-500';
+    }
+    setTimeout(() => {
+      container.classList.add('hidden');
+    }, 4000);
+  };
+</script>

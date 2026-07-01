@@ -1,0 +1,16 @@
+---
+const { user, status } = Astro.props;
+const avatar = user.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=1877f2&color=fff&bold=true`;
+---
+
+<div class="bg-white rounded-lg shadow-md p-4 flex items-center gap-4" data-user-id={user.id}>
+  <img src={avatar} alt="" class="w-14 h-14 rounded-full object-cover" />
+  <div class="flex-1">
+    <p class="font-semibold text-gray-800">{user.name}</p>
+    <p class="text-xs text-facebook-gray">{user.email}</p>
+  </div>
+  {status === 'add' && <button class="add-friend bg-facebook-blue text-white px-4 py-1.5 rounded-md text-sm font-semibold hover:bg-facebook-dark">Add Friend</button>}
+  {status === 'pending' && <button class="accept-request bg-facebook-green text-white px-4 py-1.5 rounded-md text-sm font-semibold hover:bg-green-600">Accept</button>}
+  {status === 'pending' && <button class="reject-request bg-gray-300 text-gray-700 px-4 py-1.5 rounded-md text-sm font-semibold hover:bg-gray-400">Reject</button>}
+  {status === 'friend' && <span class="text-facebook-green text-sm font-medium">Friends</span>}
+</div>

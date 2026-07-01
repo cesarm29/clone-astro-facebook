@@ -1,0 +1,51 @@
+---
+---
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FB Clone - Register</title>
+  </head>
+  <body class="bg-facebook-bg min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-sm px-4">
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <h1 class="text-2xl font-bold text-center mb-6">Create Account</h1>
+        <form id="registerForm">
+          <input id="regName" type="text" placeholder="Full name" class="w-full border rounded-lg px-4 py-3 mb-3 text-sm focus:outline-none focus:ring-2 focus:ring-facebook-blue" required />
+          <input id="regEmail" type="email" placeholder="Email address" class="w-full border rounded-lg px-4 py-3 mb-3 text-sm focus:outline-none focus:ring-2 focus:ring-facebook-blue" required />
+          <input id="regPassword" type="password" placeholder="New password" class="w-full border rounded-lg px-4 py-3 mb-4 text-sm focus:outline-none focus:ring-2 focus:ring-facebook-blue" required />
+          <button class="w-full bg-facebook-green text-white py-3 rounded-lg font-bold text-lg hover:bg-green-600 mb-3">Sign Up</button>
+          <p class="text-center text-sm">Already have an account? <a href="/" class="text-facebook-blue hover:underline">Log in</a></p>
+        </form>
+      </div>
+    </div>
+    <script>
+      const API = 'http://localhost:3012';
+      document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('regName').value;
+        const email = document.getElementById('regEmail').value;
+        const password = document.getElementById('regPassword').value;
+        try {
+          const res = await fetch(`${API}/api/auth/register`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, password })
+          });
+          const data = await res.json();
+          if (res.ok) {
+            localStorage.setItem('token', data.token);
+            localStorage.setItem('user', JSON.stringify(data.user));
+            window.location.href = '/home';
+          } else {
+            window.showAlert?.(data.error || 'Registration failed');
+          }
+        } catch (err) {
+          window.showAlert?.('Connection error');
+        }
+      });
+    </script>
+  </body>
+</html>
